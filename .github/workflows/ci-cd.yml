@@ -94,7 +94,7 @@ jobs:
 
       - name: Build de producao (API NestJS + Web Next.js 16)
         env:
-          NEXT_PUBLIC_API_URL: https://cakecraft-app.brazilsouth.cloudapp.azure.com/api
+          NEXT_PUBLIC_API_URL: https://cakecraft.brazilsouth.cloudapp.azure.com/api
         run: |
           npm run build:api
           npm run build:web
@@ -160,7 +160,7 @@ jobs:
           file: apps/web/Dockerfile
           push: true
           build-args: |
-            NEXT_PUBLIC_API_URL=https://${{ vars.APP_DOMAIN || 'cakecraft-app.brazilsouth.cloudapp.azure.com' }}/api
+            NEXT_PUBLIC_API_URL=https://${{ vars.APP_DOMAIN || 'cakecraft.brazilsouth.cloudapp.azure.com' }}/api
           tags: |
             ghcr.io/cmagnodutra/cakecraft-web:latest
             ghcr.io/cmagnodutra/cakecraft-web:sha-${{ github.sha }}

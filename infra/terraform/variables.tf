@@ -12,7 +12,7 @@ variable "project_name" {
 variable "domain_name_label" {
   description = "Rotulo DNS unico na regiao: gera <rotulo>.<regiao>.cloudapp.azure.com"
   type        = string
-  default     = "cakecraft-app"
+  default     = "cakecraft"
 }
 
 variable "location" {

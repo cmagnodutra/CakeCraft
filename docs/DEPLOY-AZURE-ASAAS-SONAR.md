@@ -41,7 +41,7 @@ terraform apply \
 Ao concluir (~2 minutos), o Terraform exibira duas saidas:
 
 - `public_ip_address`: IP estatico da VM Ubuntu 24.04 LTS em `brazilsouth`.
-- `azure_fqdn`: dominio publico nativo do Azure (`cakecraft-app.brazilsouth.cloudapp.azure.com`), para o qual o **Caddy 2.8** emite certificado HTTPS **Let's Encrypt** automaticamente na porta `443` (voce tambem pode usar um subdominio gratuito do DuckDNS, se preferir).
+- `azure_fqdn`: dominio publico nativo do Azure (`cakecraft.brazilsouth.cloudapp.azure.com`), para o qual o **Caddy 2.8** emite certificado HTTPS **Let's Encrypt** automaticamente na porta `443` (voce tambem pode usar um subdominio gratuito do DuckDNS, se preferir).
 
 O script `cloud-init` embutido em `infra/terraform/main.tf` ja instala Docker Engine, Docker Compose v2 e prepara `/opt/cakecraft` automaticamente.
 
@@ -49,7 +49,7 @@ O script `cloud-init` embutido em `infra/terraform/main.tf` ja instala Docker En
 
 Copie o modelo `.env.production.example` para `/opt/cakecraft/.env.production` na VM e preencha os segredos reais (gere senhas fortes com `openssl rand -hex 24`):
 
-- `APP_DOMAIN=cakecraft-app.brazilsouth.cloudapp.azure.com`
+- `APP_DOMAIN=cakecraft.brazilsouth.cloudapp.azure.com`
 - `POSTGRES_PASSWORD`, `REDIS_PASSWORD`
 - `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` (minimo 32 caracteres aleatorios cada)
 - `SMTP_HOST=smtp-relay.brevo.com`, `SMTP_PORT=587`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`
@@ -65,7 +65,7 @@ Copie o modelo `.env.production.example` para `/opt/cakecraft/.env.production` n
    - Salve em `ASAAS_API_KEY` no `/opt/cakecraft/.env.production`.
    - Mantenha `ASAAS_API_URL=https://api-sandbox.asaas.com/v3` (ou `https://api.asaas.com/v3` em producao).
 3. Em **Minha Conta -> Integracoes -> Webhooks -> Cobrancas**, cadastre:
-   - **URL do Webhook:** `https://cakecraft-app.brazilsouth.cloudapp.azure.com/api/payments/webhooks/asaas`
+   - **URL do Webhook:** `https://cakecraft.brazilsouth.cloudapp.azure.com/api/payments/webhooks/asaas`
    - **Versao da API:** `v3`
    - **Token de autenticacao (`asaas-access-token`):** o mesmo valor salvo em `ASAAS_WEBHOOK_TOKEN` no `.env.production` (validado em tempo constante via `crypto.timingSafeEqual` pelo `PaymentsService`).
    - **Eventos marcados:** `PAYMENT_RECEIVED`, `PAYMENT_CONFIRMED`, `PAYMENT_OVERDUE`, `PAYMENT_DELETED`, `PAYMENT_REFUNDED`.
@@ -101,14 +101,14 @@ No repositorio GitHub (`Settings -> Secrets and variables -> Actions`):
 | Nome | Valor |
 | --- | --- |
 | `SONAR_TOKEN` | Token gerado no SonarCloud |
-| `AZURE_VM_HOST` | `cakecraft-app.brazilsouth.cloudapp.azure.com` (ou IP estatico da VM) |
+| `AZURE_VM_HOST` | `cakecraft.brazilsouth.cloudapp.azure.com` (ou IP estatico da VM) |
 | `AZURE_VM_USER` | `azureuser` |
 | `AZURE_VM_SSH_KEY` | Conteudo completo da chave privada `~/.ssh/cakecraft_azure` |
 
 ### Aba **Variables**
 | Nome | Valor |
 | --- | --- |
-| `APP_DOMAIN` | `cakecraft-app.brazilsouth.cloudapp.azure.com` |
+| `APP_DOMAIN` | `cakecraft.brazilsouth.cloudapp.azure.com` |
 
 A partir desse momento, todo `git push origin main`:
 1. Sobe PostgreSQL 16 e Redis 7 reais no runner do GitHub Actions;
@@ -128,7 +128,7 @@ ADMIN_SEED_PASSWORD="SuaSenhaForteAdmin123!" docker compose --env-file .env.prod
 ## 6. Observabilidade em Producao (Prometheus + Grafana)
 
 - **Endpoint interno de metricas:** `GET http://api:3001/api/metrics` (coletado a cada 15s pelo container `prometheus`; bloqueado com HTTP `403` para a internet externa pelo `Caddyfile`).
-- **Painel Grafana publico autenticado:** `https://cakecraft-app.brazilsouth.cloudapp.azure.com/grafana/`
+- **Painel Grafana publico autenticado:** `https://cakecraft.brazilsouth.cloudapp.azure.com/grafana/`
   - Login: `admin` e a senha configurada em `GRAFANA_ADMIN_PASSWORD`.
   - O datasource Prometheus e o dashboard **CakeCraft - Observabilidade e SLAs (RNF01 / RNF07)** ja nascem provisionados automaticamente (`infra/observability/grafana/`), exibindo latencia P95 de `/api/pricing/calculate` (`<= 0.5s`), disponibilidade HTTP (`>= 99,5%`), throughput por rota, memoria RSS, pedidos criados e webhooks PIX Asaas.
 
