@@ -16,7 +16,7 @@ export default function HomePage() {
     <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
       {/* Hero em duas colunas: proposta de valor a esquerda + bolo interativo a direita */}
       <section className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <p className="inline-flex items-center rounded-control border border-line bg-sand-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-accent">
             {texts.eyebrow}
           </p>
@@ -49,7 +49,7 @@ export default function HomePage() {
           </dl>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <LandingCakeShowcase />
         </div>
       </section>

@@ -40,14 +40,14 @@ describe('SiteHeader', () => {
     expect(links[0]).toHaveAccessibleName('Pular para o conteúdo');
   });
 
-  it('visitante deslogado ve apenas links para rotas existentes (/builder, /entrar e /cadastro)', () => {
+  it('visitante deslogado ve cabecalho enxuto apenas com link de pular, marca e /entrar (sem estouro horizontal no mobile)', () => {
     render(<SiteHeader />);
 
     const destinos = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
-    expect(destinos).toEqual(['#conteudo', '/', '/builder', '/entrar', '/cadastro']);
+    expect(destinos).toEqual(['#conteudo', '/', '/entrar']);
   });
 
-  it('usuario autenticado ve links para /builder, /meus-pedidos e /perfil e botao Sair', async () => {
+  it('usuario autenticado ve links para /meus-pedidos e /perfil e botao Sair', async () => {
     fetchCurrentUserMock.mockResolvedValue({
       id: 'u1',
       name: 'Mariana Silva',

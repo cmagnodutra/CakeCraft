@@ -739,7 +739,7 @@ export function CakeBuilderView() {
         className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start"
       >
         {/* Coluna principal de configuracao (7 colunas no desktop) */}
-        <div className="space-y-6 lg:col-span-7">
+        <div className="min-w-0 space-y-6 lg:col-span-7">
           {/* Estrutura e acabamento (RF04) */}
           <section className="rounded-control border border-line bg-surface p-6">
             <h2 className="font-serif text-2xl">{texts.structureSection.title}</h2>
@@ -1218,7 +1218,7 @@ export function CakeBuilderView() {
         </div>
 
         {/* Coluna lateral sticky: Preview 3D (RF04) + Orcamento em tempo real (RN02 / RF07) */}
-        <aside className="space-y-6 lg:sticky lg:top-6 lg:col-span-5">
+        <aside className="min-w-0 space-y-6 lg:sticky lg:top-6 lg:col-span-5">
           <CakePreview3D
             format={draft.format}
             floorsCount={draft.floors.length}

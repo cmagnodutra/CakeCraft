@@ -55,12 +55,16 @@
   html {
     background-color: var(--color-paper);
     color: var(--color-ink);
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   /* Equilibra as linhas dos titulos: evita palavra orfa na ultima linha */
