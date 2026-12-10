@@ -51,6 +51,9 @@ function makeCard(overrides: Partial<KanbanOrderCard> = {}): KanbanOrderCard {
     totalPrice: 250,
     toppingMessage: 'Parabéns!',
     riceImageUrl: '/api/uploads/rice-paper/11111111-1111-4111-8111-111111111111.png',
+    ruffleReferenceImageUrl: '/api/uploads/rice-paper/22222222-2222-4222-8222-222222222222.png',
+    decorationsReferenceImageUrl:
+      '/api/uploads/rice-paper/33333333-3333-4333-8333-333333333333.png',
     deliveryAddress: 'Rua das Flores, 42',
     paidAt: '2026-10-29T19:00:00.000Z',
     createdAt: '2026-10-29T18:55:00.000Z',
@@ -145,6 +148,15 @@ describe('KitchenKanbanView (/admin/producao - UC04, RF08)', () => {
     expect(await screen.findByText('#12345678')).toBeInTheDocument();
     expect(screen.getByText(/lactose/i)).toBeInTheDocument();
     expect(screen.getByText(/Massa de Chocolate/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: messages.adminKanban.ruffleReferenceLabel }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: messages.adminKanban.decorationsReferenceLabel }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: messages.adminKanban.ricePaperLabel }),
+    ).toBeInTheDocument();
 
     // EM_ESPERA -> EM_PRODUCAO
     await user.click(

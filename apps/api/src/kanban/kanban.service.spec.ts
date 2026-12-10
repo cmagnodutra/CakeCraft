@@ -15,6 +15,9 @@ function makeKanbanOrderRecord(status: OrderStatus = OrderStatus.EM_ESPERA) {
     totalPrice: new Prisma.Decimal('250.00'),
     toppingMessage: 'Parabens!',
     riceImageUrl: '/api/uploads/rice-paper/11111111-1111-4111-8111-111111111111.png',
+    ruffleReferenceImageUrl: '/api/uploads/rice-paper/22222222-2222-4222-8222-222222222222.png',
+    decorationsReferenceImageUrl:
+      '/api/uploads/rice-paper/33333333-3333-4333-8333-333333333333.png',
     deliveryAddress: 'Rua das Flores, 42',
     createdAt: new Date('2026-10-29T18:00:00.000Z'),
     updatedAt: new Date('2026-10-29T18:10:00.000Z'),

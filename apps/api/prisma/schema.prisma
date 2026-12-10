@@ -122,9 +122,11 @@ model Order {
   status     OrderStatus @default(AGUARDANDO_PAGAMENTO)
   totalPrice Decimal     @db.Decimal(10, 2)
 
-  toppingMessage  String?
-  riceImageUrl    String?
-  deliveryAddress String?
+  toppingMessage               String?
+  riceImageUrl                 String?
+  ruffleReferenceImageUrl      String?
+  decorationsReferenceImageUrl String?
+  deliveryAddress              String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

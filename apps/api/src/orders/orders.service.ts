@@ -89,6 +89,8 @@ export interface SerializedOrder {
   totalPrice: number;
   toppingMessage: string | null;
   riceImageUrl: string | null;
+  ruffleReferenceImageUrl: string | null;
+  decorationsReferenceImageUrl: string | null;
   deliveryAddress: string | null;
   createdAt: Date;
   updatedAt: Date;
@@ -172,6 +174,8 @@ export class OrdersService {
           totalPrice: pricing.totalPrice,
           toppingMessage: cleanOptionalText(dto.toppingMessage),
           riceImageUrl: dto.riceImageUrl ?? null,
+          ruffleReferenceImageUrl: dto.ruffleReferenceImageUrl ?? null,
+          decorationsReferenceImageUrl: dto.decorationsReferenceImageUrl ?? null,
           deliveryAddress: cleanOptionalText(dto.deliveryAddress),
           cakeConfiguration: {
             create: {
@@ -512,6 +516,8 @@ function serializeOrder(order: OrderWithRelations): SerializedOrder {
     totalPrice: Number(order.totalPrice),
     toppingMessage: order.toppingMessage,
     riceImageUrl: order.riceImageUrl,
+    ruffleReferenceImageUrl: order.ruffleReferenceImageUrl ?? null,
+    decorationsReferenceImageUrl: order.decorationsReferenceImageUrl ?? null,
     deliveryAddress: order.deliveryAddress,
     createdAt: order.createdAt,
     updatedAt: order.updatedAt,

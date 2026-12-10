@@ -46,6 +46,8 @@ export interface KanbanOrderCard {
   totalPrice: number;
   toppingMessage: string | null;
   riceImageUrl: string | null;
+  ruffleReferenceImageUrl: string | null;
+  decorationsReferenceImageUrl: string | null;
   deliveryAddress: string | null;
   paidAt: Date | null;
   createdAt: Date;
@@ -203,6 +205,8 @@ function serializeKanbanOrder(order: KanbanOrderWithRelations): KanbanOrderCard 
     totalPrice: Number(order.totalPrice),
     toppingMessage: order.toppingMessage,
     riceImageUrl: order.riceImageUrl,
+    ruffleReferenceImageUrl: order.ruffleReferenceImageUrl ?? null,
+    decorationsReferenceImageUrl: order.decorationsReferenceImageUrl ?? null,
     deliveryAddress: order.deliveryAddress,
     paidAt: order.payment?.status === PaymentStatus.PAGO ? order.payment.paidAt : null,
     createdAt: order.createdAt,

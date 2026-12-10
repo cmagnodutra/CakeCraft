@@ -55,6 +55,22 @@ export class CreateOrderDto {
   })
   riceImageUrl?: string;
 
+  /** Foto de referencia opcional para a decoracao lateral/bordas do bolo. */
+  @IsOptional()
+  @IsString()
+  @Matches(/^\/api\/uploads\/rice-paper\/[0-9a-f-]{36}\.(png|jpg|webp|gif|avif)$/, {
+    message: 'ruffleReferenceImageUrl deve apontar para um upload valido de imagem.',
+  })
+  ruffleReferenceImageUrl?: string;
+
+  /** Foto de referencia opcional para os detalhes e mini decoracoes do topo. */
+  @IsOptional()
+  @IsString()
+  @Matches(/^\/api\/uploads\/rice-paper\/[0-9a-f-]{36}\.(png|jpg|webp|gif|avif)$/, {
+    message: 'decorationsReferenceImageUrl deve apontar para um upload valido de imagem.',
+  })
+  decorationsReferenceImageUrl?: string;
+
   @IsOptional()
   @IsString()
   @MaxLength(300)
