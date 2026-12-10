@@ -687,10 +687,9 @@ export function CakeBuilderView() {
         floors: draft.floors,
         dietaryFlags: draft.dietaryFlags,
         toppingMessage: draft.toppingMessage.trim() || undefined,
-        riceImageUrl:
-          draft.riceImageUrl ??
-          draft.decorationsReferenceImageUrl ??
-          draft.ruffleReferenceImageUrl,
+        riceImageUrl: draft.riceImageUrl,
+        ruffleReferenceImageUrl: draft.ruffleReferenceImageUrl,
+        decorationsReferenceImageUrl: draft.decorationsReferenceImageUrl,
         deliveryAddress: draft.deliveryAddress.trim() || undefined,
       });
       clearDraftFromSession();

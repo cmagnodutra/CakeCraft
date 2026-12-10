@@ -303,17 +303,78 @@ export function MyOrdersView() {
                     </p>
                   )}
 
-                  {order.riceImageUrl && (
-                    <p>
-                      <a
-                        href={resolveApiAssetUrl(order.riceImageUrl)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-accent underline"
-                      >
-                        {texts.ricePaperLink}
-                      </a>
-                    </p>
+                  {(order.ruffleReferenceImageUrl ||
+                    order.decorationsReferenceImageUrl ||
+                    order.riceImageUrl) && (
+                    <div className="mt-3 rounded-control border border-line bg-paper p-3">
+                      <p className="text-xs font-bold uppercase tracking-wide text-ink-muted">
+                        {texts.referencesHeading}
+                      </p>
+                      <div className="mt-2 grid gap-3 sm:grid-cols-3">
+                        {order.ruffleReferenceImageUrl && (
+                          <a
+                            href={resolveApiAssetUrl(order.ruffleReferenceImageUrl)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block rounded-control border border-line bg-surface p-2 transition-colors hover:border-ink"
+                          >
+                            <span className="block text-xs font-medium text-ink">
+                              {texts.ruffleReferenceLink}
+                            </span>
+                            <img
+                              src={resolveApiAssetUrl(order.ruffleReferenceImageUrl)}
+                              alt={texts.ruffleReferenceLink}
+                              className="mt-1.5 h-24 w-full rounded-control border border-line object-cover"
+                            />
+                            <span className="mt-1 inline-block text-xs font-medium text-accent underline">
+                              {texts.openFullImage}
+                            </span>
+                          </a>
+                        )}
+
+                        {order.decorationsReferenceImageUrl && (
+                          <a
+                            href={resolveApiAssetUrl(order.decorationsReferenceImageUrl)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block rounded-control border border-line bg-surface p-2 transition-colors hover:border-ink"
+                          >
+                            <span className="block text-xs font-medium text-ink">
+                              {texts.decorationsReferenceLink}
+                            </span>
+                            <img
+                              src={resolveApiAssetUrl(order.decorationsReferenceImageUrl)}
+                              alt={texts.decorationsReferenceLink}
+                              className="mt-1.5 h-24 w-full rounded-control border border-line object-cover"
+                            />
+                            <span className="mt-1 inline-block text-xs font-medium text-accent underline">
+                              {texts.openFullImage}
+                            </span>
+                          </a>
+                        )}
+
+                        {order.riceImageUrl && (
+                          <a
+                            href={resolveApiAssetUrl(order.riceImageUrl)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block rounded-control border border-line bg-surface p-2 transition-colors hover:border-ink"
+                          >
+                            <span className="block text-xs font-medium text-ink">
+                              {texts.ricePaperLink}
+                            </span>
+                            <img
+                              src={resolveApiAssetUrl(order.riceImageUrl)}
+                              alt={texts.ricePaperLink}
+                              className="mt-1.5 h-24 w-full rounded-control border border-line object-cover"
+                            />
+                            <span className="mt-1 inline-block text-xs font-medium text-accent underline">
+                              {texts.openFullImage}
+                            </span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   )}
                 </div>
 

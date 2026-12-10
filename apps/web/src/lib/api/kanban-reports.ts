@@ -37,6 +37,8 @@ export interface KanbanOrderCard {
   totalPrice: number;
   toppingMessage: string | null;
   riceImageUrl: string | null;
+  ruffleReferenceImageUrl?: string | null;
+  decorationsReferenceImageUrl?: string | null;
   deliveryAddress: string | null;
   paidAt: string | null;
   createdAt: string;

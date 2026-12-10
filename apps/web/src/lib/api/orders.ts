@@ -49,6 +49,8 @@ export interface CreateOrderInput {
   dietaryFlags?: string[];
   toppingMessage?: string;
   riceImageUrl?: string;
+  ruffleReferenceImageUrl?: string;
+  decorationsReferenceImageUrl?: string;
   deliveryAddress?: string;
 }
 
@@ -98,6 +100,8 @@ export interface CustomerOrder {
   totalPrice: number;
   toppingMessage: string | null;
   riceImageUrl: string | null;
+  ruffleReferenceImageUrl?: string | null;
+  decorationsReferenceImageUrl?: string | null;
   deliveryAddress: string | null;
   createdAt: string;
   updatedAt: string;

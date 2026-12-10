@@ -378,17 +378,78 @@ export function KitchenKanbanView() {
                             </p>
                           )}
 
-                          {card.riceImageUrl && (
-                            <p className="mt-2 text-xs">
-                              <a
-                                href={resolveApiAssetUrl(card.riceImageUrl)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-medium text-accent underline"
-                              >
-                                {texts.ricePaperLink}
-                              </a>
-                            </p>
+                          {(card.ruffleReferenceImageUrl ||
+                            card.decorationsReferenceImageUrl ||
+                            card.riceImageUrl) && (
+                            <div className="mt-3 rounded-control border border-line bg-paper p-2.5">
+                              <p className="text-[11px] font-bold uppercase tracking-wide text-ink-muted">
+                                {texts.referencesHeading}
+                              </p>
+                              <div className="mt-2 space-y-2.5">
+                                {card.ruffleReferenceImageUrl && (
+                                  <a
+                                    href={resolveApiAssetUrl(card.ruffleReferenceImageUrl)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block rounded-control border border-line bg-surface p-2 transition-colors hover:border-ink"
+                                  >
+                                    <span className="block text-xs font-medium text-ink">
+                                      {texts.ruffleReferenceLabel}
+                                    </span>
+                                    <img
+                                      src={resolveApiAssetUrl(card.ruffleReferenceImageUrl)}
+                                      alt={texts.ruffleReferenceLabel}
+                                      className="mt-1.5 h-24 w-full rounded-control border border-line object-cover"
+                                    />
+                                    <span className="mt-1 inline-block text-[11px] font-medium text-accent underline">
+                                      {texts.openFullImage}
+                                    </span>
+                                  </a>
+                                )}
+
+                                {card.decorationsReferenceImageUrl && (
+                                  <a
+                                    href={resolveApiAssetUrl(card.decorationsReferenceImageUrl)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block rounded-control border border-line bg-surface p-2 transition-colors hover:border-ink"
+                                  >
+                                    <span className="block text-xs font-medium text-ink">
+                                      {texts.decorationsReferenceLabel}
+                                    </span>
+                                    <img
+                                      src={resolveApiAssetUrl(card.decorationsReferenceImageUrl)}
+                                      alt={texts.decorationsReferenceLabel}
+                                      className="mt-1.5 h-24 w-full rounded-control border border-line object-cover"
+                                    />
+                                    <span className="mt-1 inline-block text-[11px] font-medium text-accent underline">
+                                      {texts.openFullImage}
+                                    </span>
+                                  </a>
+                                )}
+
+                                {card.riceImageUrl && (
+                                  <a
+                                    href={resolveApiAssetUrl(card.riceImageUrl)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block rounded-control border border-line bg-surface p-2 transition-colors hover:border-ink"
+                                  >
+                                    <span className="block text-xs font-medium text-ink">
+                                      {texts.ricePaperLabel}
+                                    </span>
+                                    <img
+                                      src={resolveApiAssetUrl(card.riceImageUrl)}
+                                      alt={texts.ricePaperLabel}
+                                      className="mt-1.5 h-24 w-full rounded-control border border-line object-cover"
+                                    />
+                                    <span className="mt-1 inline-block text-[11px] font-medium text-accent underline">
+                                      {texts.ricePaperLink}
+                                    </span>
+                                  </a>
+                                )}
+                              </div>
+                            </div>
                           )}
 
                           <div className="mt-4 flex flex-col gap-2">

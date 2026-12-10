@@ -541,6 +541,10 @@ export const messages = {
     deliveryPrefix: 'Entrega / retirada:',
     dietaryPrefix: 'Restrições declaradas:',
     ricePaperLink: 'Abrir arte do papel de arroz',
+    ruffleReferenceLink: 'Referência da decoração (laterais e bordas)',
+    decorationsReferenceLink: 'Referência dos detalhes do topo',
+    referencesHeading: 'Imagens e referências anexadas',
+    openFullImage: 'Abrir imagem',
     itemsHeading: 'Insumos registrados no pedido',
     status: {
       AGUARDANDO_PAGAMENTO: 'Aguardando pagamento PIX',
@@ -615,6 +619,11 @@ export const messages = {
     toppingPrefix: 'Topo:',
     deliveryPrefix: 'Entrega:',
     ricePaperLink: 'Ver arte papel de arroz',
+    referencesHeading: 'Referências visuais anexadas',
+    ruffleReferenceLabel: 'Decoração (laterais e bordas)',
+    decorationsReferenceLabel: 'Detalhes do topo',
+    ricePaperLabel: 'Arte do papel de arroz',
+    openFullImage: 'Abrir imagem',
     layerLine: (floor: number, weightKg: string, dough: string, fillings: string, cov: string) =>
       `${floor}º andar (${weightKg} kg): ${dough} · ${fillings} · ${cov}`,
     actions: {
